@@ -21,13 +21,11 @@ Message Routing (Free Tier - Single Endpoint)
         │
         ▼
 Azure Blob Storage (telemetry container)
- _____________________________________________________________
-|⚠️                                                          |
-|    IoT Hub Free tier allows only 1 custom endpoint.         |
-|    All telemetry is routed to a single Blob container.      |
-|    Alert conditions are flagged inside each message using:  |
-|           "alert": true/false                               |
-|_____________________________________________________________|
+
+⚠️                                                          
+IoT Hub Free tier allows only 1 custom endpoint.         
+All telemetry is routed to a single Blob container.      
+Alert conditions are flagged inside each message using:  "alert": true/false                               
 
 -------------------------------------
 🎯 What This Project Demonstrates
@@ -105,8 +103,8 @@ Endpoint Configuration
 1️⃣ Create virtual environment:
 
 *python -m venv .venv*
-# Windows:
-*.venv\Scripts\activate*
+
+Windows: *.venv\Scripts\activate*
 
 Install dependencies:
 *pip install -r requirements.txt*
@@ -128,8 +126,8 @@ python device_sim.py
 
 You should see:
 
-        *Connected to IoT Hub. Sending telemetry...*
-        *Sent: {...}*
+        Connected to IoT Hub. Sending telemetry...
+        Sent: {...}
 
 
 ------------------------------
