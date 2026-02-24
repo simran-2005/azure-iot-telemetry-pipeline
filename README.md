@@ -21,13 +21,13 @@ Message Routing (Free Tier - Single Endpoint)
         │
         ▼
 Azure Blob Storage (telemetry container)
-
-
-⚠️ IoT Hub Free tier allows only 1 custom endpoint. \n
-    All telemetry is routed to a single Blob container. \n 
-    Alert conditions are flagged inside each message using:\n
-
-"alert": true/false
+ _____________________________________________________________
+|⚠️                                                          |
+|    IoT Hub Free tier allows only 1 custom endpoint.         |
+|    All telemetry is routed to a single Blob container.      |
+|    Alert conditions are flagged inside each message using:  |
+|           "alert": true/false                               |
+|_____________________________________________________________|
 
 -------------------------------------
 🎯 What This Project Demonstrates
@@ -57,8 +57,8 @@ Azure Blob Storage (telemetry container)
 
 1️⃣ Create Resource Group:
 
-Name: rg-iot-telemetry-2026
-Region: Central US
+- Name: rg-iot-telemetry-2026
+- Region: Central US
 
 2️⃣ Create Storage Account:
 
@@ -139,11 +139,11 @@ You should see:
 
 {
   "deviceId": "sim-device-01",
-  "timestamp": "2026-02-23T18:32:10Z",
-  "temperature_c": 23.5,
-  "humidity_pct": 44.2,
-  "co_ppm": 1045.2,
-  "alert": true
+   "timestamp": "2026-02-23T18:32:10Z",
+   "temperature_c": 23.5,
+   "humidity_pct": 44.2,
+   "co_ppm": 1045.2,
+   "alert": true
 }
 
 
@@ -154,21 +154,20 @@ Alert Logic:  *"alert": co_ppm > 900*
 🔍 Validation Steps
 ---------------------
 
-*IoT Hub Metrics*
-IoT Hub → Monitoring → Metrics
+*IoT Hub Metrics* : IoT Hub → Monitoring → Metrics
+
 Confirm incoming telemetry count increases.
 
-*Blob Storage*
-Storage Account → Containers → telemetry
+*Blob Storage* : Storage Account → Containers → telemetry
 
 
-You will see structured folders:
+- You will see structured folders:
 
 iothub-name/
   partition-id/
     YYYY/MM/DD/HH/mm.json
 
-Open a blob to confirm JSON content.
+- Open a blob to confirm JSON content.
 
 
 --------------------
@@ -177,9 +176,9 @@ Open a blob to confirm JSON content.
 
 This project uses:
 
-IoT Hub Free tier (8,000 messages/day)
-Single endpoint routing
-Minimal blob storage
+- IoT Hub Free tier (8,000 messages/day)
+- Single endpoint routing
+- Minimal blob storage
 
 To stop all costs:
 
@@ -227,9 +226,4 @@ It bridges IoT concepts with cloud infrastructure thinking.
 🧹 Stop Sending Data
 -----------------------
 
-Press:
-    *Ctrl + C*
-
-in the terminal running the simulator.
-
-Blobs may continue for 1–2 minutes due to batching — this is normal.
+Press: *Ctrl + C*  in the terminal running the simulator. Blobs may continue for 1–2 minutes due to batching — this is normal.
