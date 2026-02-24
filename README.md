@@ -23,9 +23,9 @@ Message Routing (Free Tier - Single Endpoint)
 Azure Blob Storage (telemetry container)
 
 
-⚠️ IoT Hub Free tier allows only 1 custom endpoint.
-    All telemetry is routed to a single Blob container.
-    Alert conditions are flagged inside each message using:
+⚠️ IoT Hub Free tier allows only 1 custom endpoint. \n
+    All telemetry is routed to a single Blob container. \n 
+    Alert conditions are flagged inside each message using:\n
 
 "alert": true/false
 
@@ -33,23 +33,23 @@ Azure Blob Storage (telemetry container)
 🎯 What This Project Demonstrates
 -------------------------------------   
 
-> Device-to-Cloud (D2C) telemetry using Azure IoT Device SDK
-> Secure per-device authentication via symmetric key
-> Structured JSON telemetry design
-> IoT Hub message routing configuration
-> Time-partitioned storage layout in Blob
-> Cost-aware Free-tier architecture decisions
-> End-to-end validation of ingestion pipeline
+- Device-to-Cloud (D2C) telemetry using Azure IoT Device SDK
+- Secure per-device authentication via symmetric key
+- Structured JSON telemetry design
+- IoT Hub message routing configuration
+- Time-partitioned storage layout in Blob
+- Cost-aware Free-tier architecture decisions
+- End-to-end validation of ingestion pipeline
 
 ---------------
 🛠 Tech Stack
 ---------------
 
-Azure IoT Hub (Free Tier)
-Azure Storage Account (Blob Storage, LRS)
-Python 3.10+
-azure-iot-device
-python-dotenv
+- Azure IoT Hub (Free Tier)
+- Azure Storage Account (Blob Storage, LRS)
+- Python 3.10+
+- azure-iot-device
+- python-dotenv
 
 -------------------------------------
 ☁️ Azure Setup (Portal Walkthrough)
@@ -62,41 +62,41 @@ Region: Central US
 
 2️⃣ Create Storage Account:
 
-Standard GPv2
-LRS
-Central US
-Create container: telemetry (private access)
+- Standard GPv2
+- LRS
+- Central US
+- Create container: telemetry (private access)
 
 3️⃣ Create IoT Hub (Free Tier):
 
-Tier: Free
-Daily message limit: 8,000
-Region: Central US
-Device-to-cloud partitions: 2 (default)
+- Tier: Free
+- Daily message limit: 8,000
+- Region: Central US
+- Device-to-cloud partitions: 2 (default)
 
 4️⃣ Register Device:
 
-IoT Hub → Devices → Add Device
-Device ID: sim-device-01
-Authentication: Symmetric key
-Copy the Primary connection string.
+- IoT Hub → Devices → Add Device
+- Device ID: sim-device-01
+- Authentication: Symmetric key
+- Copy the Primary connection string.
 
 5️⃣ Configure Message Routing:
 
-IoT Hub → Message Routing → Add Route
-Endpoint Configuration
-Type: Storage
-Container: telemetry
-Encoding: JSON
-Authentication: Key-based
-Batch frequency: 60 seconds
-Chunk size window: 10
-Route Configuration
-Name: route-telemetry
-Data Source: Device Telemetry Messages
+*IoT Hub → Message Routing → Add Route*
 
-Query:
-        *true*
+Endpoint Configuration
+----------------------
+- Type: Storage
+- Container: telemetry
+- Encoding: JSON
+- Authentication: Key-based
+- Batch frequency: 60 seconds
+- Chunk size window: 10
+- Route Configuration
+- Name: route-telemetry
+- Data Source: Device Telemetry Messages
+- Query: *true*
 
 -------------------------
 💻 Local Setup (Python)
